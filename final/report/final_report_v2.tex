@@ -1,0 +1,177 @@
+\documentclass{article}
+\PassOptionsToPackage{numbers,compress}{natbib}
+\usepackage[preprint]{neurips_2025}
+\makeatletter
+\renewcommand{\@noticestring}{ECE 4424}
+\makeatother
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{float}
+
+\setlength{\textfloatsep}{5pt plus 2pt minus 2pt}
+\setlength{\intextsep}{4pt plus 2pt minus 2pt}
+\setlength{\floatsep}{4pt plus 2pt minus 2pt}
+\setcounter{topnumber}{3}
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.82}
+
+\title{Evaluating Laser-Scattering and Visual Anomaly Detection for Small Gear-Tooth Impact Damage}
+
+\author{Haoxuan Yang (Individual)\\
+Electrical Engineering}
+
+\begin{document}
+\maketitle
+
+\section{Motivation and Thesis}
+
+Steel gears frequently suffer small impact dents (0.10--0.20\,mm across) during handling and transport. Manual inspection with a magnifying glass and a rod is slow and error-prone across repeating teeth, motivating an automated screen that flags suspect teeth for technician review. Industrial non-destructive testing evaluates such detectors by probability of detection versus defect size---including $a_{90/95}$, the size detected with 90\% probability at 95\% confidence~\cite{astm2862}---while the engineer or customer sets acceptable false-alarm rates.
+
+Because damaged gears are scarce, industry favors healthy-only detectors such as PatchCore~\cite{roth2022}. Direct cameras, however, measure surface appearance rather than geometry, making them vulnerable to factory lighting drift and cosmetic stains. As a geometry-focused alternative, LISA (Laser Inspection via Scattering Analysis) projects a narrow laser line onto one tooth at a time and maps reflected ray angles onto a collector screen. In a controlled Mitsuba~3~\cite{mitsuba3} physics simulation~\cite{fulir2023}, we compare three systems on the same 35-tooth gear meshes---(1) \textbf{Visual PatchCore} on direct tooth images, (2) \textbf{LISA-screen PatchCore} on laser screens, and (3) \textbf{LISA PCA + KNN} using Principal Component Analysis (PCA) and $k$-nearest neighbors (KNN) on binned angular distributions---and stress-test five difficult scenarios with targeted fixes to explain why each method succeeds or fails.
+
+\textbf{Final thesis.} In simulated inspection of small (0.10--0.20\,mm) gear-tooth impact damage for technician review, direct high-resolution Visual PatchCore achieves higher clean accuracy than LISA PCA + KNN and gains strong illumination-drift and stain robustness through luminance augmentation, whereas LISA PCA + KNN runs much faster on CPU, outperforms applying PatchCore directly to laser screens, and gives exact global illumination invariance; neither system is supported for physical factory deployment without multi-gear healthy references, alignment calibration, and physical scans, so technician review remains necessary as a fallback.
+
+\section{Methods and Experimental Setup}
+\label{sec:setup}
+
+\textbf{Gear model and simulated sensors.} All experiments use one 44\,mm, 35-tooth steel gear rendered in Mitsuba~3~\cite{mitsuba3} with procedural machining marks and a GGX rough conductor surface~\cite{walter2007} ($\alpha=0.05$, base reflectance $0.65$). For \textbf{LISA}, a $6.7\times0.1$\,mm, 650\,nm laser line illuminates one tooth from 300\,mm, and a 50\,mm collector lens at 25\,mm maps reflection angle $\theta$ to screen position $p = 50\,\text{mm}\times\tan(\theta)$ on a 150\,mm screen rendered at $512\times512$ pixels ($\approx 4.2\times10^6$ rays/frame, spaced every $0.1875^\circ$, 1,920 frames/revolution, $\approx 55$ frames/tooth; Fig.~\ref{fig:setup}). For \textbf{Visual PatchCore}, an orthographic camera views one tooth straight down its normal over a $6.6\times6.6$\,mm field of view at $512\times512$ pixels ($12.9\,\mu\text{m/pixel}$, giving $\approx 7.8$ px across Ø0.10\,mm and $\approx 15.5$ px across Ø0.20\,mm), lit by a $22^\circ$ off-axis white LED bar with $\pm 0.08^\circ$ tooth-indexing jitter.
+
+\textbf{Detectors.} \textbf{LISA PCA + KNN} assumes healthy reflections follow a low-dimensional angular path while dents scatter light to new angles. Each $512\times512$ screen is binned into $40\times40$ ($2^\circ$) angular bins over $\pm 40^\circ$ (1,600 values), divided by total frame light (canceling global power drift), square-rooted (so the bright peak does not overshadow faint scatter), and averaged with the next frame. PCA fitted on healthy revolution~A compresses each frame to 5 components (98.2\% of healthy variance; Fig.~\ref{fig:setup}), scored by mean Euclidean distance to the $k=3$ nearest healthy frames. \textbf{Visual PatchCore} and \textbf{LISA-screen PatchCore} use ImageNet-pretrained WideResNet-50-2 (\texttt{layer2} and \texttt{layer3}, $3\times3$ pooling, greedy k-center coreset of $\approx 5{,}000$ patches, 1-NN patch map with $k=9$ softmax re-weighted image score).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[height=1.95cm]{../figures/setup_schematic_report.png}\hspace{0.6em}
+  \includegraphics[height=1.95cm]{../figures/fig4a_pca5_basis_maps.png}
+  \caption{LISA optical layout (left) and the five healthy PCA angular basis maps explaining 98.2\% of healthy variance (right).}
+  \label{fig:setup}
+\end{figure}
+
+\textbf{Splits and metrics.} All methods share the same gear-level split: healthy revolution~A (35 teeth; 1,920 LISA frames, 105 Visual frames) for training memory; 40 validation spherical cavities (Ø0.10--0.20\,mm across 8 gears) plus 18 held-out healthy revolution~B teeth (teeth 0--17) for tuning and cutoffs; and 30 held-out test cavities (15 at Ø0.10\,mm, 15 at Ø0.20\,mm across crowns, top edges, and flanks on gears 1, 4, and 5) plus 17 held-out healthy teeth (teeth 18--34), used once. Every decision-level result reports cavity true positives and false negatives (TP/FN), healthy-tooth false positives and true negatives (FP/TN), 95\% Wilson intervals, and decision ROC-AUC (area under the ROC curve). Because F1 maximization on an imbalanced validation set (40 cavities vs.\ 18 healthy teeth) can collapse to flagging all healthy teeth when separation is weak, we freeze and report both the \textbf{validation F1-max cutoff} and the \textbf{validation 0-FP cutoff} (maximum validation healthy score).
+
+\section{Clean Experimental Results}
+\label{sec:results}
+
+Table~\ref{tab:clean} and Fig.~\ref{fig:threeway} (left) compare all three systems on the clean held-out test set. At $512\times512$ ($12.9\,\mu\text{m/px}$), \textbf{Visual PatchCore} achieves the highest clean accuracy: 29/30 cavities caught (15/15 Ø0.20\,mm, 14/15 Ø0.10\,mm) and 0/17 healthy teeth flagged (ROC-AUC 0.973). Resolution is decisive for direct vision: an earlier $256\times256$ render ($30\,\mu\text{m/px}$, 3.4\,px across Ø0.10\,mm) dropped Visual PatchCore to ROC-AUC 0.808 and 16/30 cavities at the 0-FP cutoff.
+
+\textbf{LISA-screen PatchCore} fails at both $128\times128$ (all six preprocessing/averaging variants flagged 18/18 validation healthy teeth under F1-max; test ROC-AUC 0.412, 8/30 TP at 0-FP) and matched $512\times512$ (ROC-AUC 0.169, 4/30 TP at 0-FP). Replacing PatchCore with \textbf{LISA PCA + KNN} lifts ROC-AUC to 0.920 and catches 26/30 cavities (15/15 Ø0.20\,mm, 11/15 Ø0.10\,mm), with 3/17 test healthy teeth exceeding the frozen validation 0-FP cutoff (segments 18, 31, and 34; all four misses are Ø0.10\,mm edge/flank cavities near the render-noise floor). On our GPU server (RTX PRO 2000 GPU / CPU), LISA PCA + KNN runs in \textbf{0.008\,ms/frame (14.5\,ms per 35-tooth gear on CPU)}, compared to \textbf{38.1\,ms/tooth (1,334\,ms/gear on GPU)} for $512\times512$ Visual PatchCore ($92\times$ faster).
+
+\begin{table}[t]
+  \centering
+  \caption{Held-out clean test results across 30 spherical cavities and 17 healthy teeth under frozen validation cutoffs.}
+  \label{tab:clean}
+  \small
+  \begin{tabular}{lccccccccc}
+    \toprule
+    & & \multicolumn{4}{c}{Val F1-max cutoff} & \multicolumn{4}{c}{Val 0-FP cutoff} \\
+    \cmidrule(lr){3-6} \cmidrule(lr){7-10}
+    Method & ROC-AUC & TP & FN & FP & TN & TP & FN & FP & TN \\
+    \midrule
+    Visual PatchCore ($512\times512$) & 0.973 & 29 & 1 & 0 & 17 & 29 & 1 & 0 & 17 \\
+    LISA-screen PatchCore ($128\times128$) & 0.412 & 29 & 1 & 17 & 0 & 8 & 22 & 0 & 17 \\
+    LISA-screen PatchCore ($512\times512$) & 0.169 & 29 & 1 & 17 & 0 & 4 & 26 & 0 & 17 \\
+    LISA PCA + KNN ($40\times40$) & 0.920 & 26 & 4 & 3 & 14 & 26 & 4 & 3 & 14 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.58\linewidth]{../figures/fig1_three_way_comparison.png}
+  \caption{Clean test detection and false-alarm rates with 95\% Wilson intervals at the validation 0-FP cutoff (left) and false alarms on 17 localized-stain healthy teeth with zero geometric damage (right).}
+  \label{fig:threeway}
+\end{figure}
+
+\section{Difficult Scenarios}
+\label{sec:scenarios}
+
+To probe where clean accuracy breaks down, we evaluated five stress conditions using the frozen clean cutoffs:
+\begin{itemize}\itemsep1pt\topsep1pt
+  \item \textbf{Global illumination drift.} Scaling test gain $0.5\times$--$1.5\times$ pushes clean Visual PatchCore from 0/17 FP to 17/17 FP at $1.25\times$--$1.50\times$ and 5/17 FP at $0.50\times$ (Fig.~\ref{fig:mit}, left), while LISA PCA + KNN is unchanged (26/30 TP, 2/17 FP on the matched $128\times128$ sweep set).
+  \item \textbf{Localized surface staining.} Adding a 0.9\,mm dark albedo spot (40\% reflectance, zero geometry change) to all 17 healthy test teeth causes both clean Visual PatchCore and LISA PCA + KNN to flag \textbf{17/17 teeth} (LISA median $37.3\times$ cutoff; Fig.~\ref{fig:threeway}, right). A zero-stain control (\texttt{darken=1.0}) matched the baseline bit-for-bit (max diff 0.0).
+  \item \textbf{Position shift and angular misalignment.} Shifting LISA's screen by $0.25^\circ$ ($0.125^\circ$ shaft tilt) drops ROC-AUC from 0.931 to 0.265 and pushes FP to 17/17. Under 8--32\,px (0.10--0.41\,mm) horizontal shifts, Visual PatchCore keeps higher ranking separation (AUC 0.796 at 8\,px, 0.737 at 16\,px, 0.584 at 32\,px), though max-patch FP still hits 17/17.
+  \item \textbf{Photon shot noise.} Lowering LISA's photon budget to $\le 10^6$ photons/frame (Poisson shot noise below the $4.2\times10^6$-ray clean memory) drops ROC-AUC to 0.363 at $10^6$ and 0.106 at $3\times10^5$ (17/17 FP).
+  \item \textbf{Anisotropic rectangular slot orientations.} Cutting $0.35\times0.10\times0.08$\,mm crown slots across seven angles ($0^\circ$--$90^\circ$ in $15^\circ$ steps) plus $0.20\times0.06\times0.06$\,mm slots at $0^\circ, 45^\circ, 90^\circ$ drops LISA's score sharply away from $0^\circ$ and misses the small $45^\circ$ slot ($0.88\times$ cutoff; Fig.~\ref{fig:pcsnr}, right).
+\end{itemize}
+
+\section{Interpretation and Attempted Fixes}
+\label{sec:interpretation}
+
+Each failure above points to a specific interaction between sensor physics, image representation, and healthy-only anomaly modeling. Testing targeted fixes separates failures that can be closed by training data from those rooted in the representation itself.
+
+\subsection{Sensor--Detector Match: Why PatchCore Fails on Laser Screens}
+
+PatchCore excels on direct $512\times512$ tooth photos because high-resolution metallic surfaces align with ImageNet-pretrained WideResNet-50-2 texture filters and a single static frame per tooth keeps background variance low. Applying the exact same backbone to LISA screens reverses the effect of resolution: moving from $128\times128$ to $512\times512$ drops ROC-AUC from 0.412 to 0.169. Higher resolution on a diffuse angular screen does not reveal sharper dent edges; instead, it exposes $16\times$ more per-frame Monte Carlo ray-speckle patches across 55 frames per tooth. Because PatchCore scores a tooth by its worst patch across all frames, rare speckle spikes in healthy teeth dominate the max score. Binning into $40\times40$ ($2^\circ$) angular cells averages out speckle before feature extraction, explaining why a 5-D physics-binned PCA + KNN detector beats a 69M-parameter pretrained network on LISA screens.
+
+\subsection{Global Gain vs.\ Localized Stains and Luminance Augmentation}
+
+LISA's exact invariance to $0.5\times$--$1.5\times$ global illumination drift comes from dividing each frame by its total light. Why, then, does LISA still flag 17/17 localized stains with zero surface-normal change? Because the gear crown is curved, spatial position along the 6.7\,mm laser line maps directly to reflection angle. A 0.9\,mm dark spot removes light from one angular band rather than scaling all angles uniformly, reshaping the normalized angular distribution just like a geometric dip.
+
+\textbf{Luminance-augmented Visual PatchCore.} To test whether direct vision can close its lighting weakness, we augmented Visual PatchCore's healthy training memory with luminance-scaled copies at $\{0.5, 0.75, 1.0, 1.25, 1.5\}\times$ (same 5,161-patch coreset budget). Inside the trained range, clean accuracy barely moved (28/30 TP, 0/17 FP, ROC-AUC 0.975) while drift false alarms dropped from 5--17/17 down to \textbf{0--1/17} (TP 28--29/30; Fig.~\ref{fig:mit}, left). As a bonus, darkened steel patches entered the memory bank and cut localized-stain false alarms from \textbf{17/17 down to 3/17}. Outside the augmented envelope at $1.75\times$, Visual PatchCore still broke (17/17 FP). This highlights a core contrast: data augmentation protects PatchCore only within its sampled envelope (while also helping with local darkening), whereas LISA's normalization is exact for any positive global gain but cannot separate local albedo loss from curvature-mapped angular shifts. On factory floors, additive glare such as midday sunlight is often solved more simply by physical shrouding than by algorithm changes.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.76\linewidth]{../figures/fig_mitigations.png}
+  \caption{Attempted mitigations for illumination drift via luminance-augmented Visual PatchCore (left) and screen angular misalignment via shift-augmented LISA healthy memory (right).}
+  \label{fig:mit}
+\end{figure}
+
+\subsection{Translation Equivariance vs.\ Fixed Angular Bins and Shift Mitigations}
+
+Under 8--16\,px translations, Visual PatchCore keeps strong interior ranking (ROC-AUC 0.796 and 0.737) because convolutional layers are translation-equivariant and the patch memory bank is position-agnostic---a shifted tooth surface still matches healthy patches in the interior, while newly exposed or padded image borders drive the 17/17 max-patch FP. LISA, by contrast, projects each fixed $(x,y)$ angular bin onto fixed PCA basis maps (Fig.~\ref{fig:setup}), so a $0.25^\circ$ screen shift moves the steep specular ridge onto mismatched bins and collapses ranking (AUC 0.265).
+
+\textbf{Per-frame peak centering.} Shifting every LISA frame to center its top-0.5\% bright-peak centroid broke clean detection completely (ROC-AUC $0.920 \rightarrow 0.114$, 0/30 TP at 0-FP). During the crown-to-flank transition, healthy frames contain a second bright reflection near $-37^\circ$, so per-frame centroiding jumps erratically between peaks and erases tooth rotation phase.
+
+\textbf{Shift-augmented LISA memory.} Augmenting healthy revolution~A with horizontal shifts $\{-1.0, -0.5, -0.25, 0, +0.25, +0.5, +1.0\}^\circ$ (13,440 frames) gave a partial fix: it preserved clean accuracy (26/30 TP, 2/17 FP, AUC 0.929) and recovered detection at $0.25^\circ$, $0.50^\circ$, and $1.00^\circ$ (26/30 TP, 2--3/17 FP; Fig.~\ref{fig:mit}, right). Testing at $0.75^\circ$---midway inside the $0.50^\circ$ gap between $0.50^\circ$ and $1.00^\circ$---spiked back to 17/17 FP (AUC 0.139), and shifts $\ge 1.5^\circ$ failed. Because the specular ridge is narrower than $0.5^\circ$, shift augmentation only works when the memory grid is spaced finer than $0.25^\circ$ across the expected misalignment range, making global per-revolution alignment calibration more practical than dense shift augmentation.
+
+\subsection{Healthy-Only PCA Subspace Geometry and Orientation Limits}
+
+Measuring each principal component's defect signal-to-noise ratio (SNR: peak $|z_{\text{damaged}}-z_{\text{healthy}}|$ divided by healthy-to-healthy std $\sigma_{\text{healthy},k}$ across PC~1--30; Fig.~\ref{fig:pcsnr}, left) explains why LISA's 5-D subspace works for spherical dents yet struggles with rotated slots. PC~1 dominates every defect class (SNR $62.3\times$ for $0^\circ$ slot, $26.0\times$ median for Ø0.20\,mm spheres, $5.1\times$ median for Ø0.10\,mm spheres), and small Ø0.10\,mm spheres drop into the 1.5--2.5$\sigma$ healthy noise floor immediately after PC~5.
+
+Rotating a rectangular crown slot away from the laser line ($0^\circ \rightarrow 15^\circ \rightarrow 30^\circ$--$90^\circ$) causes the fraction of its scattering energy retained by PCA-5 to plunge from \textbf{67.3\% $\rightarrow$ 17.2\% $\rightarrow$ 0.6--3.1\%} (Fig.~\ref{fig:pcsnr}, right; Fig.~\ref{fig:decomp}, left). Because healthy tooth rotation sweeps the specular peak vertically, PC~1--5 span mostly vertical angular variation; $0^\circ$ slots scatter vertically into PC~1--5, whereas $45^\circ$--$90^\circ$ slots scatter horizontally, pushing their peak SNR out of PCA-5 into \textbf{PC~12--13} ($8.5\times$ at $45^\circ$, $15.2\times$ at $60^\circ$) or near the noise floor at $90^\circ$.
+
+\textbf{Keeping more principal components.} Sweeping $d \in \{3, 5, 8, 10, 15, 20, 30\}$ reveals a structural dilemma in healthy-only PCA. Raising $d$ from 5 to 15 captures PC~12--13 and recovers the missed small $45^\circ$ crown slot ($0.88\times \rightarrow 1.35\times$ cutoff), and $d=20$ lifts the $60^\circ$ slot from $3.2\times \rightarrow 4.9\times$; however, the added noisy dimensions dilute Euclidean distance, cutting spherical test detection from 26/30 to 24/30 (AUC $0.920 \rightarrow 0.859$) and pushing the small $90^\circ$ crown slot below cutoff ($1.02\times \rightarrow 0.81\times$). By $d=30$, noise degrades both spherical (23/30, AUC 0.794) and medium rectangular detection (5/7). We therefore keep PCA-5 as the default; catching off-axis slots cleanly requires measuring residual energy outside PCA-5 or a second orthogonal laser pass.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.70\linewidth]{../figures/fig_pc_snr_and_7angles.png}
+  \caption{Per-component defect SNR across PC~1--20 against the $3\sigma$ healthy noise floor (left) and 7-angle ($0^\circ$--$90^\circ$) crown slot scores and PCA-5 energy retention (right).}
+  \label{fig:pcsnr}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.35\linewidth]{../figures/fig4b_pca5_decomposition.png}\hspace{0.7em}
+  \includegraphics[width=0.40\linewidth]{../figures/fig5_visual_heatmaps.png}
+  \caption{PCA-5 retained vs.\ discarded angular difference maps for spherical, $0^\circ$, and $90^\circ$ crown cuts (left) and $512\times512$ direct-view Visual PatchCore heatmaps on dents and a localized stain (right).}
+  \label{fig:decomp}
+\end{figure}
+
+\section{Conclusion, Validity Conditions, and Deployment Requirements}
+\label{sec:conclusion}
+
+\textbf{Bounded conclusion and validity conditions.} Within our Mitsuba~3 simulation of one 35-tooth rough steel gear ($\alpha=0.05$) and 0.10--0.20\,mm spherical cavities, direct $512\times512$ Visual PatchCore ($12.9\,\mu\text{m/px}$) achieves the highest clean accuracy (29/30 TP, 0/17 FP, ROC-AUC 0.973), and $0.5\times$--$1.5\times$ luminance augmentation holds drift FP to 0--1/17 while cutting stain FP from 17/17 to 3/17. LISA PCA + KNN strongly outperforms LISA-screen PatchCore (AUC 0.920 vs.\ 0.169--0.412), runs $92\times$ faster on CPU (14.5 vs.\ 1,334\,ms/gear), is exact under global gain, and yields interpretable PC maps---yet its fixed healthy-only subspace remains vulnerable to localized stains on curved teeth, sub-degree misalignment outside dense grids, low photon budgets ($\le 10^6$/frame), and $45^\circ$--$90^\circ$ slots.
+
+\textbf{What remains unsupported and key limitations.} These results do not support physical factory deployment or $a_{90/95}$ compliance claims. The test set is small (30 cavities, 17 healthy teeth), healthy revolutions A and B differ only by render noise rather than gear-to-gear tolerance, roughness is fixed, and vibration, lens blur, ambient glare, and real oil/rust texture are unmodeled.
+
+\textbf{Requirements before broader use.} Moving to a physical prototype requires: (1) scans across multiple healthy gears and finishes to rebuild memory and re-verify cutoffs; (2) sensor controls---light shrouding and border cropping for direct vision, or global alignment, sufficient laser power, and residual-energy monitoring for LISA; (3) periodic false-alarm re-evaluation after lighting or optical changes; and (4) technician manual verification of flagged teeth as the operational fallback.
+
+\paragraph{Contributions and Project Record.} Haoxuan Yang designed the LISA optical concept, directed the simulation scope, failure-mode studies, and mitigation experiments, and is responsible for the final submission. Code and simulation records are archived at \url{https://github.com/hyang025/synthetic-gear-defect-detection}. \textbf{Generative AI disclosure:} OpenAI Codex assisted with early simulation, PatchCore, and CAD scripts; Claude Code assisted with milestone rendering, PCA/KNN, figure scripts, and milestone text; and Antigravity (Google Gemini) assisted with final simulation, evaluation, augmentation, and plotting scripts and drafting this report under my direction. I directed all experimental choices and am responsible for reviewing and verifying the submitted work.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{mitsuba3} W.~Jakob, S.~Speierer, N.~Roussel, M.~Nimier-David, D.~Vicini, T.~Zeltner, B.~Nicolet, M.~Crespo, V.~Leroy, and Z.~Zhang. Mitsuba 3 renderer, 2022. \url{https://mitsuba-renderer.org}
+\bibitem{walter2007} B.~Walter, S.~R.~Marschner, H.~Li, and K.~E.~Torrance. Microfacet models for refraction through rough surfaces. In \emph{Eurographics Symposium on Rendering}, 2007.
+\bibitem{roth2022} K.~Roth, L.~Pemula, J.~Zepeda, B.~Sch\"olkopf, T.~Brox, and P.~Gehler. Towards total recall in industrial anomaly detection. In \emph{CVPR}, 2022.
+\bibitem{fulir2023} J.~Fulir, L.~Bosnar, H.~Hagen, and P.~Gospodneti\'c. Synthetic data for defect segmentation on complex metal surfaces. In \emph{CVPR Workshops}, 2023.
+\bibitem{astm2862} ASTM International. Standard practice for probability of detection analysis for hit/miss data. ASTM E2862-23, 2023. \url{https://doi.org/10.1520/E2862-23}
+\end{thebibliography}
+
+\end{document}

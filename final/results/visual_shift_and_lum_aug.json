@@ -1,0 +1,1598 @@
+{
+  "clean_shift_invariance": [
+    {
+      "shift_px": 0,
+      "shift_mm": 0.0,
+      "test_0fp": {
+        "cutoff": 30.698976516723633,
+        "TP": 29,
+        "FN": 1,
+        "FP": 0,
+        "TN": 17,
+        "F1": 0.9831,
+        "decision_auc": 0.9784,
+        "missed": [
+          "d010_gear_4:G4_D5"
+        ],
+        "flagged_teeth": [],
+        "by_size": {
+          "0.10": {
+            "caught": 14,
+            "total": 15,
+            "rate_pct": 93.3,
+            "wilson_95": [
+              70.2,
+              98.8
+            ]
+          },
+          "0.20": {
+            "caught": 15,
+            "total": 15,
+            "rate_pct": 100.0,
+            "wilson_95": [
+              79.6,
+              100.0
+            ]
+          }
+        },
+        "by_kind": {
+          "top_edge": {
+            "caught": 18,
+            "total": 18
+          },
+          "crown": {
+            "caught": 6,
+            "total": 6
+          },
+          "flank": {
+            "caught": 5,
+            "total": 6
+          }
+        },
+        "det_rate_pct": 96.7,
+        "det_wilson_95": [
+          83.3,
+          99.4
+        ],
+        "fp_rate_pct": 0.0,
+        "fp_wilson_95": [
+          0.0,
+          18.4
+        ]
+      },
+      "test_f1": {
+        "cutoff": 27.954389572143555,
+        "TP": 29,
+        "FN": 1,
+        "FP": 0,
+        "TN": 17,
+        "F1": 0.9831,
+        "decision_auc": 0.9784,
+        "missed": [
+          "d010_gear_4:G4_D5"
+        ],
+        "flagged_teeth": [],
+        "by_size": {
+          "0.10": {
+            "caught": 14,
+            "total": 15,
+            "rate_pct": 93.3,
+            "wilson_95": [
+              70.2,
+              98.8
+            ]
+          },
+          "0.20": {
+            "caught": 15,
+            "total": 15,
+            "rate_pct": 100.0,
+            "wilson_95": [
+              79.6,
+              100.0
+            ]
+          }
+        },
+        "by_kind": {
+          "top_edge": {
+            "caught": 18,
+            "total": 18
+          },
+          "crown": {
+            "caught": 6,
+            "total": 6
+          },
+          "flank": {
+            "caught": 5,
+            "total": 6
+          }
+        },
+        "det_rate_pct": 96.7,
+        "det_wilson_95": [
+          83.3,
+          99.4
+        ],
+        "fp_rate_pct": 0.0,
+        "fp_wilson_95": [
+          0.0,
+          18.4
+        ]
+      }
+    },
+    {
+      "shift_px": 8,
+      "shift_mm": 0.103,
+      "test_0fp": {
+        "cutoff": 30.698976516723633,
+        "TP": 30,
+        "FN": 0,
+        "FP": 17,
+        "TN": 0,
+        "F1": 0.7792,
+        "decision_auc": 0.7961,
+        "missed": [],
+        "flagged_teeth": [
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "by_size": {
+          "0.10": {
+            "caught": 15,
+            "total": 15,
+            "rate_pct": 100.0,
+            "wilson_95": [
+              79.6,
+              100.0
+            ]
+          },
+          "0.20": {
+            "caught": 15,
+            "total": 15,
+            "rate_pct": 100.0,
+            "wilson_95": [
+              79.6,
+              100.0
+            ]
+          }
+        },
+        "by_kind": {
+          "top_edge": {
+            "caught": 18,
+            "total": 18
+          },
+          "crown": {
+            "caught": 6,
+            "total": 6
+          },
+          "flank": {
+            "caught": 6,
+            "total": 6
+          }
+        },
+        "det_rate_pct": 100.0,
+        "det_wilson_95": [
+          88.6,
+          100.0
+        ],
+        "fp_rate_pct": 100.0,
+        "fp_wilson_95": [
+          81.6,
+          100.0
+        ]
+      },
+      "test_f1": {
+        "cutoff": 27.954389572143555,
+        "TP": 30,
+        "FN": 0,
+        "FP": 17,
+        "TN": 0,
+        "F1": 0.7792,
+        "decision_auc": 0.7961,
+        "missed": [],
+        "flagged_teeth": [
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "by_size": {
+          "0.10": {
+            "caught": 15,
+            "total": 15,
+            "rate_pct": 100.0,
+            "wilson_95": [
+              79.6,
+              100.0
+            ]
+          },
+          "0.20": {
+            "caught": 15,
+            "total": 15,
+            "rate_pct": 100.0,
+            "wilson_95": [
+              79.6,
+              100.0
+            ]
+          }
+        },
+        "by_kind": {
+          "top_edge": {
+            "caught": 18,
+            "total": 18
+          },
+          "crown": {
+            "caught": 6,
+            "total": 6
+          },
+          "flank": {
+            "caught": 6,
+            "total": 6
+          }
+        },
+        "det_rate_pct": 100.0,
+        "det_wilson_95": [
+          88.6,
+          100.0
+        ],
+        "fp_rate_pct": 100.0,
+        "fp_wilson_95": [
+          81.6,
+          100.0
+        ]
+      }
+    },
+    {
+      "shift_px": 16,
+      "shift_mm": 0.206,
+      "test_0fp": {
+        "cutoff": 30.698976516723633,
+        "TP": 30,
+        "FN": 0,
+        "FP": 17,
+        "TN": 0,
+        "F1": 0.7792,
+        "decision_auc": 0.7373,
+        "missed": [],
+        "flagged_teeth": [
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "by_size": {
+          "0.10": {
+            "caught": 15,
+            "total": 15,
+            "rate_pct": 100.0,
+            "wilson_95": [
+              79.6,
+              100.0
+            ]
+          },
+          "0.20": {
+            "caught": 15,
+            "total": 15,
+            "rate_pct": 100.0,
+            "wilson_95": [
+              79.6,
+              100.0
+            ]
+          }
+        },
+        "by_kind": {
+          "top_edge": {
+            "caught": 18,
+            "total": 18
+          },
+          "crown": {
+            "caught": 6,
+            "total": 6
+          },
+          "flank": {
+            "caught": 6,
+            "total": 6
+          }
+        },
+        "det_rate_pct": 100.0,
+        "det_wilson_95": [
+          88.6,
+          100.0
+        ],
+        "fp_rate_pct": 100.0,
+        "fp_wilson_95": [
+          81.6,
+          100.0
+        ]
+      },
+      "test_f1": {
+        "cutoff": 27.954389572143555,
+        "TP": 30,
+        "FN": 0,
+        "FP": 17,
+        "TN": 0,
+        "F1": 0.7792,
+        "decision_auc": 0.7373,
+        "missed": [],
+        "flagged_teeth": [
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "by_size": {
+          "0.10": {
+            "caught": 15,
+            "total": 15,
+            "rate_pct": 100.0,
+            "wilson_95": [
+              79.6,
+              100.0
+            ]
+          },
+          "0.20": {
+            "caught": 15,
+            "total": 15,
+            "rate_pct": 100.0,
+            "wilson_95": [
+              79.6,
+              100.0
+            ]
+          }
+        },
+        "by_kind": {
+          "top_edge": {
+            "caught": 18,
+            "total": 18
+          },
+          "crown": {
+            "caught": 6,
+            "total": 6
+          },
+          "flank": {
+            "caught": 6,
+            "total": 6
+          }
+        },
+        "det_rate_pct": 100.0,
+        "det_wilson_95": [
+          88.6,
+          100.0
+        ],
+        "fp_rate_pct": 100.0,
+        "fp_wilson_95": [
+          81.6,
+          100.0
+        ]
+      }
+    },
+    {
+      "shift_px": 32,
+      "shift_mm": 0.412,
+      "test_0fp": {
+        "cutoff": 30.698976516723633,
+        "TP": 30,
+        "FN": 0,
+        "FP": 17,
+        "TN": 0,
+        "F1": 0.7792,
+        "decision_auc": 0.5843,
+        "missed": [],
+        "flagged_teeth": [
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "by_size": {
+          "0.10": {
+            "caught": 15,
+            "total": 15,
+            "rate_pct": 100.0,
+            "wilson_95": [
+              79.6,
+              100.0
+            ]
+          },
+          "0.20": {
+            "caught": 15,
+            "total": 15,
+            "rate_pct": 100.0,
+            "wilson_95": [
+              79.6,
+              100.0
+            ]
+          }
+        },
+        "by_kind": {
+          "top_edge": {
+            "caught": 18,
+            "total": 18
+          },
+          "crown": {
+            "caught": 6,
+            "total": 6
+          },
+          "flank": {
+            "caught": 6,
+            "total": 6
+          }
+        },
+        "det_rate_pct": 100.0,
+        "det_wilson_95": [
+          88.6,
+          100.0
+        ],
+        "fp_rate_pct": 100.0,
+        "fp_wilson_95": [
+          81.6,
+          100.0
+        ]
+      },
+      "test_f1": {
+        "cutoff": 27.954389572143555,
+        "TP": 30,
+        "FN": 0,
+        "FP": 17,
+        "TN": 0,
+        "F1": 0.7792,
+        "decision_auc": 0.5843,
+        "missed": [],
+        "flagged_teeth": [
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "by_size": {
+          "0.10": {
+            "caught": 15,
+            "total": 15,
+            "rate_pct": 100.0,
+            "wilson_95": [
+              79.6,
+              100.0
+            ]
+          },
+          "0.20": {
+            "caught": 15,
+            "total": 15,
+            "rate_pct": 100.0,
+            "wilson_95": [
+              79.6,
+              100.0
+            ]
+          }
+        },
+        "by_kind": {
+          "top_edge": {
+            "caught": 18,
+            "total": 18
+          },
+          "crown": {
+            "caught": 6,
+            "total": 6
+          },
+          "flank": {
+            "caught": 6,
+            "total": 6
+          }
+        },
+        "det_rate_pct": 100.0,
+        "det_wilson_95": [
+          88.6,
+          100.0
+        ],
+        "fp_rate_pct": 100.0,
+        "fp_wilson_95": [
+          81.6,
+          100.0
+        ]
+      }
+    },
+    {
+      "shift_px": 48,
+      "shift_mm": 0.619,
+      "test_0fp": {
+        "cutoff": 30.698976516723633,
+        "TP": 30,
+        "FN": 0,
+        "FP": 17,
+        "TN": 0,
+        "F1": 0.7792,
+        "decision_auc": 0.598,
+        "missed": [],
+        "flagged_teeth": [
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "by_size": {
+          "0.10": {
+            "caught": 15,
+            "total": 15,
+            "rate_pct": 100.0,
+            "wilson_95": [
+              79.6,
+              100.0
+            ]
+          },
+          "0.20": {
+            "caught": 15,
+            "total": 15,
+            "rate_pct": 100.0,
+            "wilson_95": [
+              79.6,
+              100.0
+            ]
+          }
+        },
+        "by_kind": {
+          "top_edge": {
+            "caught": 18,
+            "total": 18
+          },
+          "crown": {
+            "caught": 6,
+            "total": 6
+          },
+          "flank": {
+            "caught": 6,
+            "total": 6
+          }
+        },
+        "det_rate_pct": 100.0,
+        "det_wilson_95": [
+          88.6,
+          100.0
+        ],
+        "fp_rate_pct": 100.0,
+        "fp_wilson_95": [
+          81.6,
+          100.0
+        ]
+      },
+      "test_f1": {
+        "cutoff": 27.954389572143555,
+        "TP": 30,
+        "FN": 0,
+        "FP": 17,
+        "TN": 0,
+        "F1": 0.7792,
+        "decision_auc": 0.598,
+        "missed": [],
+        "flagged_teeth": [
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "by_size": {
+          "0.10": {
+            "caught": 15,
+            "total": 15,
+            "rate_pct": 100.0,
+            "wilson_95": [
+              79.6,
+              100.0
+            ]
+          },
+          "0.20": {
+            "caught": 15,
+            "total": 15,
+            "rate_pct": 100.0,
+            "wilson_95": [
+              79.6,
+              100.0
+            ]
+          }
+        },
+        "by_kind": {
+          "top_edge": {
+            "caught": 18,
+            "total": 18
+          },
+          "crown": {
+            "caught": 6,
+            "total": 6
+          },
+          "flank": {
+            "caught": 6,
+            "total": 6
+          }
+        },
+        "det_rate_pct": 100.0,
+        "det_wilson_95": [
+          88.6,
+          100.0
+        ],
+        "fp_rate_pct": 100.0,
+        "fp_wilson_95": [
+          81.6,
+          100.0
+        ]
+      }
+    }
+  ],
+  "lum_aug_bank_shape": [
+    5161,
+    1536
+  ],
+  "lum_aug_gains": [
+    0.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5
+  ],
+  "lum_aug_clean_0fp": {
+    "cutoff": 33.204376220703125,
+    "TP": 28,
+    "FN": 2,
+    "FP": 0,
+    "TN": 17,
+    "F1": 0.9655,
+    "decision_auc": 0.9745,
+    "missed": [
+      "d010_gear_1:G1_D2",
+      "d010_gear_4:G4_D5"
+    ],
+    "flagged_teeth": [],
+    "by_size": {
+      "0.10": {
+        "caught": 13,
+        "total": 15,
+        "rate_pct": 86.7,
+        "wilson_95": [
+          62.1,
+          96.3
+        ]
+      },
+      "0.20": {
+        "caught": 15,
+        "total": 15,
+        "rate_pct": 100.0,
+        "wilson_95": [
+          79.6,
+          100.0
+        ]
+      }
+    },
+    "by_kind": {
+      "top_edge": {
+        "caught": 17,
+        "total": 18
+      },
+      "crown": {
+        "caught": 6,
+        "total": 6
+      },
+      "flank": {
+        "caught": 5,
+        "total": 6
+      }
+    },
+    "det_rate_pct": 93.3,
+    "det_wilson_95": [
+      78.7,
+      98.2
+    ],
+    "fp_rate_pct": 0.0,
+    "fp_wilson_95": [
+      0.0,
+      18.4
+    ]
+  },
+  "lum_aug_clean_f1": {
+    "cutoff": 33.5572624206543,
+    "TP": 28,
+    "FN": 2,
+    "FP": 0,
+    "TN": 17,
+    "F1": 0.9655,
+    "decision_auc": 0.9745,
+    "missed": [
+      "d010_gear_1:G1_D2",
+      "d010_gear_4:G4_D5"
+    ],
+    "flagged_teeth": [],
+    "by_size": {
+      "0.10": {
+        "caught": 13,
+        "total": 15,
+        "rate_pct": 86.7,
+        "wilson_95": [
+          62.1,
+          96.3
+        ]
+      },
+      "0.20": {
+        "caught": 15,
+        "total": 15,
+        "rate_pct": 100.0,
+        "wilson_95": [
+          79.6,
+          100.0
+        ]
+      }
+    },
+    "by_kind": {
+      "top_edge": {
+        "caught": 17,
+        "total": 18
+      },
+      "crown": {
+        "caught": 6,
+        "total": 6
+      },
+      "flank": {
+        "caught": 5,
+        "total": 6
+      }
+    },
+    "det_rate_pct": 93.3,
+    "det_wilson_95": [
+      78.7,
+      98.2
+    ],
+    "fp_rate_pct": 0.0,
+    "fp_wilson_95": [
+      0.0,
+      18.4
+    ]
+  },
+  "lum_aug_stained_fp_0fp": 3,
+  "lum_aug_brightness_sweep": [
+    {
+      "gain": 0.5,
+      "test_0fp": {
+        "cutoff": 33.204376220703125,
+        "TP": 29,
+        "FN": 1,
+        "FP": 1,
+        "TN": 16,
+        "F1": 0.9667,
+        "decision_auc": 0.9706,
+        "missed": [
+          "d010_gear_4:G4_D5"
+        ],
+        "flagged_teeth": [
+          22
+        ],
+        "by_size": {
+          "0.10": {
+            "caught": 14,
+            "total": 15,
+            "rate_pct": 93.3,
+            "wilson_95": [
+              70.2,
+              98.8
+            ]
+          },
+          "0.20": {
+            "caught": 15,
+            "total": 15,
+            "rate_pct": 100.0,
+            "wilson_95": [
+              79.6,
+              100.0
+            ]
+          }
+        },
+        "by_kind": {
+          "top_edge": {
+            "caught": 18,
+            "total": 18
+          },
+          "crown": {
+            "caught": 6,
+            "total": 6
+          },
+          "flank": {
+            "caught": 5,
+            "total": 6
+          }
+        },
+        "det_rate_pct": 96.7,
+        "det_wilson_95": [
+          83.3,
+          99.4
+        ],
+        "fp_rate_pct": 5.9,
+        "fp_wilson_95": [
+          1.0,
+          27.0
+        ]
+      },
+      "test_f1": {
+        "cutoff": 33.5572624206543,
+        "TP": 28,
+        "FN": 2,
+        "FP": 1,
+        "TN": 16,
+        "F1": 0.9492,
+        "decision_auc": 0.9706,
+        "missed": [
+          "d010_gear_1:G1_D2",
+          "d010_gear_4:G4_D5"
+        ],
+        "flagged_teeth": [
+          22
+        ],
+        "by_size": {
+          "0.10": {
+            "caught": 13,
+            "total": 15,
+            "rate_pct": 86.7,
+            "wilson_95": [
+              62.1,
+              96.3
+            ]
+          },
+          "0.20": {
+            "caught": 15,
+            "total": 15,
+            "rate_pct": 100.0,
+            "wilson_95": [
+              79.6,
+              100.0
+            ]
+          }
+        },
+        "by_kind": {
+          "top_edge": {
+            "caught": 17,
+            "total": 18
+          },
+          "crown": {
+            "caught": 6,
+            "total": 6
+          },
+          "flank": {
+            "caught": 5,
+            "total": 6
+          }
+        },
+        "det_rate_pct": 93.3,
+        "det_wilson_95": [
+          78.7,
+          98.2
+        ],
+        "fp_rate_pct": 5.9,
+        "fp_wilson_95": [
+          1.0,
+          27.0
+        ]
+      }
+    },
+    {
+      "gain": 0.75,
+      "test_0fp": {
+        "cutoff": 33.204376220703125,
+        "TP": 28,
+        "FN": 2,
+        "FP": 0,
+        "TN": 17,
+        "F1": 0.9655,
+        "decision_auc": 0.9706,
+        "missed": [
+          "d010_gear_1:G1_D2",
+          "d010_gear_4:G4_D5"
+        ],
+        "flagged_teeth": [],
+        "by_size": {
+          "0.10": {
+            "caught": 13,
+            "total": 15,
+            "rate_pct": 86.7,
+            "wilson_95": [
+              62.1,
+              96.3
+            ]
+          },
+          "0.20": {
+            "caught": 15,
+            "total": 15,
+            "rate_pct": 100.0,
+            "wilson_95": [
+              79.6,
+              100.0
+            ]
+          }
+        },
+        "by_kind": {
+          "top_edge": {
+            "caught": 17,
+            "total": 18
+          },
+          "crown": {
+            "caught": 6,
+            "total": 6
+          },
+          "flank": {
+            "caught": 5,
+            "total": 6
+          }
+        },
+        "det_rate_pct": 93.3,
+        "det_wilson_95": [
+          78.7,
+          98.2
+        ],
+        "fp_rate_pct": 0.0,
+        "fp_wilson_95": [
+          0.0,
+          18.4
+        ]
+      },
+      "test_f1": {
+        "cutoff": 33.5572624206543,
+        "TP": 28,
+        "FN": 2,
+        "FP": 0,
+        "TN": 17,
+        "F1": 0.9655,
+        "decision_auc": 0.9706,
+        "missed": [
+          "d010_gear_1:G1_D2",
+          "d010_gear_4:G4_D5"
+        ],
+        "flagged_teeth": [],
+        "by_size": {
+          "0.10": {
+            "caught": 13,
+            "total": 15,
+            "rate_pct": 86.7,
+            "wilson_95": [
+              62.1,
+              96.3
+            ]
+          },
+          "0.20": {
+            "caught": 15,
+            "total": 15,
+            "rate_pct": 100.0,
+            "wilson_95": [
+              79.6,
+              100.0
+            ]
+          }
+        },
+        "by_kind": {
+          "top_edge": {
+            "caught": 17,
+            "total": 18
+          },
+          "crown": {
+            "caught": 6,
+            "total": 6
+          },
+          "flank": {
+            "caught": 5,
+            "total": 6
+          }
+        },
+        "det_rate_pct": 93.3,
+        "det_wilson_95": [
+          78.7,
+          98.2
+        ],
+        "fp_rate_pct": 0.0,
+        "fp_wilson_95": [
+          0.0,
+          18.4
+        ]
+      }
+    },
+    {
+      "gain": 1.0,
+      "test_0fp": {
+        "cutoff": 33.204376220703125,
+        "TP": 28,
+        "FN": 2,
+        "FP": 0,
+        "TN": 17,
+        "F1": 0.9655,
+        "decision_auc": 0.9745,
+        "missed": [
+          "d010_gear_1:G1_D2",
+          "d010_gear_4:G4_D5"
+        ],
+        "flagged_teeth": [],
+        "by_size": {
+          "0.10": {
+            "caught": 13,
+            "total": 15,
+            "rate_pct": 86.7,
+            "wilson_95": [
+              62.1,
+              96.3
+            ]
+          },
+          "0.20": {
+            "caught": 15,
+            "total": 15,
+            "rate_pct": 100.0,
+            "wilson_95": [
+              79.6,
+              100.0
+            ]
+          }
+        },
+        "by_kind": {
+          "top_edge": {
+            "caught": 17,
+            "total": 18
+          },
+          "crown": {
+            "caught": 6,
+            "total": 6
+          },
+          "flank": {
+            "caught": 5,
+            "total": 6
+          }
+        },
+        "det_rate_pct": 93.3,
+        "det_wilson_95": [
+          78.7,
+          98.2
+        ],
+        "fp_rate_pct": 0.0,
+        "fp_wilson_95": [
+          0.0,
+          18.4
+        ]
+      },
+      "test_f1": {
+        "cutoff": 33.5572624206543,
+        "TP": 28,
+        "FN": 2,
+        "FP": 0,
+        "TN": 17,
+        "F1": 0.9655,
+        "decision_auc": 0.9745,
+        "missed": [
+          "d010_gear_1:G1_D2",
+          "d010_gear_4:G4_D5"
+        ],
+        "flagged_teeth": [],
+        "by_size": {
+          "0.10": {
+            "caught": 13,
+            "total": 15,
+            "rate_pct": 86.7,
+            "wilson_95": [
+              62.1,
+              96.3
+            ]
+          },
+          "0.20": {
+            "caught": 15,
+            "total": 15,
+            "rate_pct": 100.0,
+            "wilson_95": [
+              79.6,
+              100.0
+            ]
+          }
+        },
+        "by_kind": {
+          "top_edge": {
+            "caught": 17,
+            "total": 18
+          },
+          "crown": {
+            "caught": 6,
+            "total": 6
+          },
+          "flank": {
+            "caught": 5,
+            "total": 6
+          }
+        },
+        "det_rate_pct": 93.3,
+        "det_wilson_95": [
+          78.7,
+          98.2
+        ],
+        "fp_rate_pct": 0.0,
+        "fp_wilson_95": [
+          0.0,
+          18.4
+        ]
+      }
+    },
+    {
+      "gain": 1.25,
+      "test_0fp": {
+        "cutoff": 33.204376220703125,
+        "TP": 29,
+        "FN": 1,
+        "FP": 0,
+        "TN": 17,
+        "F1": 0.9831,
+        "decision_auc": 0.9686,
+        "missed": [
+          "d010_gear_4:G4_D5"
+        ],
+        "flagged_teeth": [],
+        "by_size": {
+          "0.10": {
+            "caught": 14,
+            "total": 15,
+            "rate_pct": 93.3,
+            "wilson_95": [
+              70.2,
+              98.8
+            ]
+          },
+          "0.20": {
+            "caught": 15,
+            "total": 15,
+            "rate_pct": 100.0,
+            "wilson_95": [
+              79.6,
+              100.0
+            ]
+          }
+        },
+        "by_kind": {
+          "top_edge": {
+            "caught": 18,
+            "total": 18
+          },
+          "crown": {
+            "caught": 6,
+            "total": 6
+          },
+          "flank": {
+            "caught": 5,
+            "total": 6
+          }
+        },
+        "det_rate_pct": 96.7,
+        "det_wilson_95": [
+          83.3,
+          99.4
+        ],
+        "fp_rate_pct": 0.0,
+        "fp_wilson_95": [
+          0.0,
+          18.4
+        ]
+      },
+      "test_f1": {
+        "cutoff": 33.5572624206543,
+        "TP": 29,
+        "FN": 1,
+        "FP": 0,
+        "TN": 17,
+        "F1": 0.9831,
+        "decision_auc": 0.9686,
+        "missed": [
+          "d010_gear_4:G4_D5"
+        ],
+        "flagged_teeth": [],
+        "by_size": {
+          "0.10": {
+            "caught": 14,
+            "total": 15,
+            "rate_pct": 93.3,
+            "wilson_95": [
+              70.2,
+              98.8
+            ]
+          },
+          "0.20": {
+            "caught": 15,
+            "total": 15,
+            "rate_pct": 100.0,
+            "wilson_95": [
+              79.6,
+              100.0
+            ]
+          }
+        },
+        "by_kind": {
+          "top_edge": {
+            "caught": 18,
+            "total": 18
+          },
+          "crown": {
+            "caught": 6,
+            "total": 6
+          },
+          "flank": {
+            "caught": 5,
+            "total": 6
+          }
+        },
+        "det_rate_pct": 96.7,
+        "det_wilson_95": [
+          83.3,
+          99.4
+        ],
+        "fp_rate_pct": 0.0,
+        "fp_wilson_95": [
+          0.0,
+          18.4
+        ]
+      }
+    },
+    {
+      "gain": 1.5,
+      "test_0fp": {
+        "cutoff": 33.204376220703125,
+        "TP": 29,
+        "FN": 1,
+        "FP": 1,
+        "TN": 16,
+        "F1": 0.9667,
+        "decision_auc": 0.9725,
+        "missed": [
+          "d010_gear_4:G4_D5"
+        ],
+        "flagged_teeth": [
+          23
+        ],
+        "by_size": {
+          "0.10": {
+            "caught": 14,
+            "total": 15,
+            "rate_pct": 93.3,
+            "wilson_95": [
+              70.2,
+              98.8
+            ]
+          },
+          "0.20": {
+            "caught": 15,
+            "total": 15,
+            "rate_pct": 100.0,
+            "wilson_95": [
+              79.6,
+              100.0
+            ]
+          }
+        },
+        "by_kind": {
+          "top_edge": {
+            "caught": 18,
+            "total": 18
+          },
+          "crown": {
+            "caught": 6,
+            "total": 6
+          },
+          "flank": {
+            "caught": 5,
+            "total": 6
+          }
+        },
+        "det_rate_pct": 96.7,
+        "det_wilson_95": [
+          83.3,
+          99.4
+        ],
+        "fp_rate_pct": 5.9,
+        "fp_wilson_95": [
+          1.0,
+          27.0
+        ]
+      },
+      "test_f1": {
+        "cutoff": 33.5572624206543,
+        "TP": 29,
+        "FN": 1,
+        "FP": 0,
+        "TN": 17,
+        "F1": 0.9831,
+        "decision_auc": 0.9725,
+        "missed": [
+          "d010_gear_4:G4_D5"
+        ],
+        "flagged_teeth": [],
+        "by_size": {
+          "0.10": {
+            "caught": 14,
+            "total": 15,
+            "rate_pct": 93.3,
+            "wilson_95": [
+              70.2,
+              98.8
+            ]
+          },
+          "0.20": {
+            "caught": 15,
+            "total": 15,
+            "rate_pct": 100.0,
+            "wilson_95": [
+              79.6,
+              100.0
+            ]
+          }
+        },
+        "by_kind": {
+          "top_edge": {
+            "caught": 18,
+            "total": 18
+          },
+          "crown": {
+            "caught": 6,
+            "total": 6
+          },
+          "flank": {
+            "caught": 5,
+            "total": 6
+          }
+        },
+        "det_rate_pct": 96.7,
+        "det_wilson_95": [
+          83.3,
+          99.4
+        ],
+        "fp_rate_pct": 0.0,
+        "fp_wilson_95": [
+          0.0,
+          18.4
+        ]
+      }
+    },
+    {
+      "gain": 1.75,
+      "test_0fp": {
+        "cutoff": 33.204376220703125,
+        "TP": 30,
+        "FN": 0,
+        "FP": 17,
+        "TN": 0,
+        "F1": 0.7792,
+        "decision_auc": 0.9137,
+        "missed": [],
+        "flagged_teeth": [
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "by_size": {
+          "0.10": {
+            "caught": 15,
+            "total": 15,
+            "rate_pct": 100.0,
+            "wilson_95": [
+              79.6,
+              100.0
+            ]
+          },
+          "0.20": {
+            "caught": 15,
+            "total": 15,
+            "rate_pct": 100.0,
+            "wilson_95": [
+              79.6,
+              100.0
+            ]
+          }
+        },
+        "by_kind": {
+          "top_edge": {
+            "caught": 18,
+            "total": 18
+          },
+          "crown": {
+            "caught": 6,
+            "total": 6
+          },
+          "flank": {
+            "caught": 6,
+            "total": 6
+          }
+        },
+        "det_rate_pct": 100.0,
+        "det_wilson_95": [
+          88.6,
+          100.0
+        ],
+        "fp_rate_pct": 100.0,
+        "fp_wilson_95": [
+          81.6,
+          100.0
+        ]
+      },
+      "test_f1": {
+        "cutoff": 33.5572624206543,
+        "TP": 30,
+        "FN": 0,
+        "FP": 17,
+        "TN": 0,
+        "F1": 0.7792,
+        "decision_auc": 0.9137,
+        "missed": [],
+        "flagged_teeth": [
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "by_size": {
+          "0.10": {
+            "caught": 15,
+            "total": 15,
+            "rate_pct": 100.0,
+            "wilson_95": [
+              79.6,
+              100.0
+            ]
+          },
+          "0.20": {
+            "caught": 15,
+            "total": 15,
+            "rate_pct": 100.0,
+            "wilson_95": [
+              79.6,
+              100.0
+            ]
+          }
+        },
+        "by_kind": {
+          "top_edge": {
+            "caught": 18,
+            "total": 18
+          },
+          "crown": {
+            "caught": 6,
+            "total": 6
+          },
+          "flank": {
+            "caught": 6,
+            "total": 6
+          }
+        },
+        "det_rate_pct": 100.0,
+        "det_wilson_95": [
+          88.6,
+          100.0
+        ],
+        "fp_rate_pct": 100.0,
+        "fp_wilson_95": [
+          81.6,
+          100.0
+        ]
+      }
+    }
+  ],
+  "seconds": 207.2
+}
