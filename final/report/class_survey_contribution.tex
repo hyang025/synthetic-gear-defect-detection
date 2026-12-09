@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[margin=0.9in]{geometry}
+\usepackage[margin=0.78in]{geometry}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{hyperref}
@@ -8,6 +8,7 @@
 \usepackage{tabularx}
 \usepackage{amsmath}
 \usepackage{graphicx}
+\usepackage{float}
 \usepackage{parskip}
 
 \title{Class-Survey Contribution\\
@@ -55,9 +56,9 @@ On clean held-out scans, $512\times512$ Visual PatchCore performed best (29/30 c
 
 \section*{4. Reusable Figure}
 
-\begin{figure}[h!]
+\begin{figure}[H]
   \centering
-  \includegraphics[width=0.92\linewidth]{../figures/fig_mitigations.png}
+  \includegraphics[width=0.86\linewidth]{../figures/fig_mitigations.png}
   \caption{Comparison of failure modes and training-augmentation mitigations on 30 held-out simulated gear-tooth cavities and 17 healthy teeth. Left: luminance-augmented Visual PatchCore ($0.5\times$--$1.5\times$) reduces false alarms from 5--17/17 to 0--1/17 inside the trained gain range but fails at unseen $1.75\times$, while LISA PCA + KNN remains invariant across all gains. Right: shift-augmented LISA ($\pm 1.0^\circ$ in $0.25^\circ$/$0.5^\circ$ steps) recovers detection at trained shifts ($0.25^\circ$, $0.50^\circ$, $1.00^\circ$) without losing clean accuracy, but spikes to 17/17 false alarms inside the $0.50^\circ$ gap at $0.75^\circ$ and outside $\pm 1.0^\circ$.}
 \end{figure}
 
@@ -65,7 +66,7 @@ On clean held-out scans, $512\times512$ Visual PatchCore performed best (29/30 c
 
 \section*{5. Central References}
 
-\begin{enumerate}
+\begin{enumerate}\itemsep2pt\topsep2pt
   \item W.~Jakob et al. \emph{Mitsuba 3 renderer}, 2022. \url{https://mitsuba-renderer.org}
   \item B.~Walter, S.~R.~Marschner, H.~Li, and K.~E.~Torrance. Microfacet models for refraction through rough surfaces. \emph{Eurographics Symposium on Rendering}, 2007.
   \item K.~Roth, L.~Pemula, J.~Zepeda, B.~Sch\"olkopf, T.~Brox, and P.~Gehler. Towards total recall in industrial anomaly detection (PatchCore). \emph{CVPR}, 2022.
